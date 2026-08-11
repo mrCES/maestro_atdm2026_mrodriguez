@@ -1,0 +1,14 @@
+appId: com.example.flutter_ces
+---
+- runScript: ../pom/register.pom.js
+- runScript: ../pom/login.pom.js
+
+- runFlow:
+    file: ../tasks/registro.task.yaml
+    env:
+      EMAIL: "emailfallido"
+      PASSWORD: "Test1234!"
+
+- assertVisible: "Registro fallido"
+- tapOn: "OK"
+

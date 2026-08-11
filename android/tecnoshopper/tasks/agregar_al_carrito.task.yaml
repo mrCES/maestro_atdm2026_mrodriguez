@@ -1,0 +1,19 @@
+appId: com.example.flutter_ces
+---
+
+- tapOn: ${output.catalogoPom.item_producto}
+- scrollUntilVisible:
+    element:
+      text: "Agregar"
+    timeout: 5000
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- tapOn: ${output.productoPom.btnAgregar}
+
+- assertVisible:
+    text: "Producto agregado correctamente"
+    index: 1
+
+

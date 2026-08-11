@@ -1,0 +1,17 @@
+appId: com.example.flutter_ces
+---
+- launchApp:
+    clearState: true
+
+- runScript: ../data/login.data.js
+
+- runFlow:
+    file: ../tasks/login.task.yaml
+    env:
+      EMAIL: ${output.loginData.sesionValida.email_valido}
+      PASSWORD: ${output.loginData.sesionValida.passwd_valido}
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- assertNotVisible: "Bienvenid@ a tu cuenta"

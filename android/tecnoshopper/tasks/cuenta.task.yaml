@@ -1,0 +1,42 @@
+appId: com.example.flutter_ces
+---
+
+- tapOn: ${output.cuentaPom.nombre}
+
+- inputText: "${NOMBRE}"
+
+- hideKeyboard
+
+- tapOn: ${output.cuentaPom.apellido}
+
+- inputText: "${APELLIDO}"
+
+- hideKeyboard
+
+- tapOn: ${output.cuentaPom.telefono}
+
+- inputText: "${TELEFONO}"
+
+- hideKeyboard
+
+- tapOn: ${output.cuentaPom.fechanac}
+
+- inputText: "${FECHANAC}"
+
+- hideKeyboard
+
+- tapOn: ${output.cuentaPom.direccion}
+
+- inputText: "${DIRECCION}"
+
+- hideKeyboard
+
+- tapOn: ${output.cuentaPom.pais}
+
+- inputText: "${PAIS}"
+
+- hideKeyboard
+
+- tapOn: ${output.cuentaPom.botonGuardar}
+
+

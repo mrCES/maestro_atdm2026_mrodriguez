@@ -1,0 +1,45 @@
+appId: com.example.flutter_ces
+---
+- tapOn: ${output.infoContactoPom.email}
+
+- inputText: "${EMAIL}"
+
+- hideKeyboard
+
+- tapOn: ${output.infoContactoPom.nombre}
+
+- inputText: "${NOMBRE}"
+
+- hideKeyboard
+
+- tapOn: ${output.infoContactoPom.apellido}
+
+- inputText: "${APELLIDO}"
+
+- hideKeyboard
+
+- tapOn: ${output.infoContactoPom.direccion}
+
+- inputText: "${DIRECCION}"
+
+- hideKeyboard
+
+- tapOn: ${output.infoContactoPom.ciudad}
+
+- inputText: "${CIUDAD}"
+
+- hideKeyboard
+
+- tapOn: ${output.infoContactoPom.cod_postal}
+
+- inputText: "${CODPOSTAL}"
+
+- hideKeyboard
+
+- tapOn: ${output.infoContactoPom.nro_cel}
+
+- inputText: "${CELULAR}"
+
+- hideKeyboard
+
+- tapOn: ${output.infoContactoPom.btnContinuar}

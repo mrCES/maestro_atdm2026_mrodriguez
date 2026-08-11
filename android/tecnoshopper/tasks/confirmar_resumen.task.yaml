@@ -1,0 +1,8 @@
+appId: com.example.flutter_ces
+---
+
+- tapOn: ${output.resumenPom.infoAdicional}
+
+- inputText: "${INFO}"
+- hideKeyboard
+- tapOn: ${output.resumenPom.btnSiguiente}

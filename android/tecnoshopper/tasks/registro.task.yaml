@@ -1,0 +1,18 @@
+appId: com.example.flutter_ces
+---
+
+- tapOn: ${output.loginPom.linkRegistrarse}
+
+- tapOn: ${output.registrarsePom.email}
+
+- inputText: "${EMAIL}"
+
+- hideKeyboard
+
+- tapOn: ${output.registrarsePom.contrasena}
+
+- inputText: "${PASSWORD}"
+
+- hideKeyboard
+
+- tapOn: ${output.registrarsePom.registrarseBoton}

@@ -1,0 +1,10 @@
+
+appId: com.example.flutter_ces
+---
+- assertVisible: ${output.catalogoData.producto.nombre}
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: ${output.catalogoPom.navPerfil}
+
+- assertVisible: ${output.catalogoPom.cuentaTitulo}

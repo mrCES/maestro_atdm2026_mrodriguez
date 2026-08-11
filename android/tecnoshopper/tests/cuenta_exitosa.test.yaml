@@ -1,0 +1,33 @@
+appId: com.example.flutter_ces
+---
+- runScript: ../data/login.data.js
+- runScript: ../pom/catalogo.pom.js
+
+- runScript: ../pom/cuenta.pom.js
+- runScript: ../data/catalogo.data.js
+- runScript: ../data/cuenta.data.js
+
+- launchApp:
+    clearState: true
+- runFlow:
+    file: ../tasks/login.task.yaml
+    env:
+      EMAIL: ${output.loginData.sesionValida.email_valido}
+      PASSWORD: ${output.loginData.sesionValida.passwd_valido}
+
+- runFlow:
+    file: ../tasks/ir_a_perfil.task.yaml
+ 
+- runFlow:
+    file: ../tasks/cuenta.task.yaml
+    env:
+      NOMBRE: ${output.cuentaData.validUser.nombre}
+      APELLIDO: ${output.cuentaData.validUser.apellido}
+      TELEFONO: ${output.cuentaData.validUser.telefono}
+      FECHANAC: ${output.cuentaData.validUser.fecha_nac}
+      DIRECCION: ${output.cuentaData.validUser.direccion}
+      PAIS: ${output.cuentaData.validUser.pais}
+
+- assertVisible: ${output.cuentaData.mensajeExitoso}
+
+

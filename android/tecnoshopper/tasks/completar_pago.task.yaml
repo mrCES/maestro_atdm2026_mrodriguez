@@ -1,0 +1,39 @@
+appId: com.example.flutter_ces
+---
+- tapOn: ${output.pagoPom.nro_tarjeta}
+
+- inputText: "${NROTARJETA}"
+
+- hideKeyboard
+
+- tapOn: ${output.pagoPom.nombre}
+
+- inputText: "${NOMBRETARJETA}"
+
+- hideKeyboard
+
+- tapOn: ${output.pagoPom.fechaExp}
+
+- inputText: "${FECHAEXP}"
+
+- hideKeyboard
+
+- tapOn: ${output.pagoPom.cod_seguridad}
+
+- inputText: "${CODSEGURIDAD}"
+
+- hideKeyboard
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- tapOn: ${output.pagoPom.btnContinuar}
+
+- assertVisible: ${output.pagoPom.mensajeExitoso}
+
+- tapOn: ${output.pagoPom.btnvolverInicio}
+
+
+
+
+

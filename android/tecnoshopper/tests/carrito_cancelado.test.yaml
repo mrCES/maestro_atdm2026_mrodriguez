@@ -1,0 +1,25 @@
+appId: com.example.flutter_ces
+--- 
+- runScript: ../data/login.data.js
+- runScript: ../data/catalogo.data.js
+- runScript: ../data/carrito.data.js
+- runScript: ../pom/catalogo.pom.js
+- runScript: ../pom/carrito.pom.js
+
+- launchApp:
+    clearState: true
+
+- runFlow:
+    file: ../tasks/login.task.yaml
+    env:
+      EMAIL: ${output.loginData.sesionValida.email_valido}
+      PASSWORD: ${output.loginData.sesionValida.passwd_valido}
+- runFlow: 
+    file: ../tasks/agregar_al_carrito.task.yaml
+- runFlow: 
+    file: ../tasks/volver_catalogo.task.yaml
+- runFlow: 
+    file: ../tasks/ir_al_carrito.task.yaml
+- runFlow: 
+    file: ../tasks/eliminar_producto.task.yaml
+- assertVisible: "Total: $0.0"

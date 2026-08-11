@@ -1,0 +1,55 @@
+appId: com.example.flutter_ces
+--- 
+- runScript: ../data/login.data.js
+- runScript: ../data/catalogo.data.js
+- runScript: ../data/carrito.data.js
+- runScript: ../pom/catalogo.pom.js
+- runScript: ../pom/carrito.pom.js
+- runScript: ../pom/info_contacto.pom.js
+- runScript: ../pom/pago.pom.js
+- runScript: ../pom/producto.pom.js
+- runScript: ../pom/resumen_pedido.pom.js
+
+- launchApp:
+    clearState: true
+
+- runFlow:
+    file: ../tasks/login.task.yaml
+    env:
+      EMAIL: ${output.loginData.sesionValida.email_valido}
+      PASSWORD: ${output.loginData.sesionValida.passwd_valido}
+- runFlow: 
+    file: ../tasks/agregar_al_carrito.task.yaml
+- runFlow: 
+    file: ../tasks/volver_catalogo.task.yaml
+- runFlow: 
+    file: ../tasks/ir_al_carrito.task.yaml
+
+- tapOn: ${output.carritoPom.btnFinalizar}
+
+- runFlow: 
+    file: ../tasks/confirmar_resumen.task.yaml
+    env:
+       INFO: ${output.carritoData.infoAdicional} 
+- runFlow: 
+    file: ../tasks/completar_info_contacto.task.yaml
+    env: 
+        EMAIL: ${output.carritoData.email}
+        NOMBRE: ${output.carritoData.nombre}
+        APELLIDO: ${output.carritoData.apellido}
+        DIRECCION: ${output.carritoData.direccion}
+        CIUDAD: ${output.carritoData.ciudad}
+        CODPOSTAL: ${output.carritoData.cod_postal}
+        CELULAR: ${output.carritoData.nro_cel}
+ 
+- runFlow: 
+    file: ../tasks/completar_pago.task.yaml
+    env: 
+        NROTARJETA: ${output.carritoData.nro_tarjeta}
+        NOMBRETARJETA: ${output.carritoData.nom_tarjeta}
+        FECHAEXP: ${output.carritoData.fecha_exp}
+        CODSEGURIDAD: ${output.carritoData.cod_seg}
+
+
+
+
