@@ -1,4 +1,9 @@
 appId: com.example.flutter_ces
+name: login_exitoso_test
+tags:
+  - smoke
+  - login
+  
 ---
 - launchApp:
     clearState: true

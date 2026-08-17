@@ -1,16 +1,19 @@
 appId: com.example.flutter_ces
+name: cuenta_exitosa_test
+tags:
+  - cuenta
 ---
-- runScript: ../data/login.data.js
-- runScript: ../pom/catalogo.pom.js
+- runScript: ../../autenticacion/data/login.data.js
+- runScript: ../../carrito/pom/catalogo.pom.js
 
 - runScript: ../pom/cuenta.pom.js
-- runScript: ../data/catalogo.data.js
+- runScript: ../../carrito/data/catalogo.data.js
 - runScript: ../data/cuenta.data.js
 
 - launchApp:
     clearState: true
 - runFlow:
-    file: ../tasks/login.task.yaml
+    file: ../../autenticacion/tasks/login.task.yaml
     env:
       EMAIL: ${output.loginData.sesionValida.email_valido}
       PASSWORD: ${output.loginData.sesionValida.passwd_valido}

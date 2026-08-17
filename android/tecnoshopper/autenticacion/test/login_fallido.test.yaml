@@ -1,0 +1,20 @@
+appId: com.example.flutter_ces
+name: login_fallido_test
+tags:
+  - login
+---
+- launchApp:
+    clearState: true
+
+- runScript: ../data/login.data.js
+
+- runFlow:
+    file: ../tasks/login.task.yaml
+    env:
+      EMAIL: ${output.loginData.sesionInvalida.email_invalido}
+      PASSWORD: ${output.loginData.sesionInvalida.passwd_invalido}
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- assertNotVisible:  ${output.loginData.datosestaticos.loginfallido}

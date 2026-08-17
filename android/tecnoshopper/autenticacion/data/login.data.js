@@ -5,7 +5,10 @@ output.loginData = {
   sesionValida: {
     email_valido: "test@tecnoshopper.com",
     passwd_valido: "password123"
-  } 
-
+  }, 
+   sesionInvalida: {
+    email_invalido: "testprueba",
+    passwd_invalido: "password123"
+  }, 
 }
 

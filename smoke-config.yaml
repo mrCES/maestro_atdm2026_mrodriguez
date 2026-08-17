@@ -1,0 +1,17 @@
+appId: com.example.flutter_ces
+
+flows:
+  - "android/tecnoshopper/autenticacion/test/*"
+  - "android/tecnoshopper/carrito/test/*"
+  - "android/tecnoshopper/perfil/test/*"
+
+includeTags:
+  - smoke
+
+executionOrder:
+  continueOnFailure: false   # no continua si falla
+  flowsOrder:
+    - login_exitoso.test
+    - carrito_exitoso.test
+
+testOutputDir: "reportes/evidencias-smoke" #un apartado para las evidencias de pruebas de humo

@@ -1,0 +1,21 @@
+appId: com.example.flutter_ces
+
+flows:
+  - "android/tecnoshopper/autenticacion/test/*"
+  - "android/tecnoshopper/carrito/test/*"
+  - "android/tecnoshopper/perfil/test/*" 
+
+
+executionOrder:
+  continueOnFailure: true  #continua aunque falle
+  flowsOrder:
+    - login_exitoso.test
+    - login_fallido.test
+    - registro_exitoso.test
+    - registro_fallido.test
+    - carrito_exitoso.test
+    - carrito_cancelado.test
+    - cuenta_camposVacios.test
+    - cuenta_exitosa.test
+
+testOutputDir: "reportes/evidencias"    

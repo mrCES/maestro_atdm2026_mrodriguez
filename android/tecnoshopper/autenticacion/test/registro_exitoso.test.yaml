@@ -1,4 +1,8 @@
+
 appId: com.example.flutter_ces
+name: registro_exitoso_test
+tags:
+  - registro
 ---
 - runScript: ../pom/register.pom.js
 - runScript: ../pom/login.pom.js
@@ -6,9 +10,9 @@ appId: com.example.flutter_ces
 - runFlow:
     file: ../tasks/registro.task.yaml
     env:
-      EMAIL: "emailfallido"
+      EMAIL: "test.user@tecnoshopper.com"
       PASSWORD: "Test1234!"
 
-- assertVisible: "Registro fallido"
+- assertVisible: "Registro exitoso"
 - tapOn: "OK"
 

@@ -1,6 +1,9 @@
 appId: com.example.flutter_ces
+name: carrito_cancelado_test
+tags:
+  - carrito
 --- 
-- runScript: ../data/login.data.js
+- runScript: ../../autenticacion/data/login.data.js
 - runScript: ../data/catalogo.data.js
 - runScript: ../data/carrito.data.js
 - runScript: ../pom/catalogo.pom.js
@@ -10,7 +13,7 @@ appId: com.example.flutter_ces
     clearState: true
 
 - runFlow:
-    file: ../tasks/login.task.yaml
+    file: ../../autenticacion/tasks/login.task.yaml
     env:
       EMAIL: ${output.loginData.sesionValida.email_valido}
       PASSWORD: ${output.loginData.sesionValida.passwd_valido}

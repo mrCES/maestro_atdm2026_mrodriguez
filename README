@@ -1,0 +1,53 @@
+# TecnoShopper 
+
+## Ejecución de las pruebas y reportes
+
+### 1. Suite completa (regresión)
+
+maestro test .
+
+Corre todos los test del proyecto de los 3 módulos (autenticacion, carrito, perfil).
+Evidencias: se guardan en `reportes/evidencias/`.
+continueOnFailure: true` — si un flujo falla, la suite sigue corriendo
+  el resto en vez de cortar en el primer error.
+
+### 2. Suite smoke (smoke test)
+
+
+maestro test . --config=smoke-config.yaml
+
+
+Corre solo los flows tageados `smoke` (el camino feliz principal de cada
+módulo).
+Evidencias en `reportes/evidencias-smoke/`. A diferencia de la suite completa, corta
+apenas falla un flujo (`continueOnFailure: false`) para tener una devolución rápida.
+
+
+### 3. Generación de reportes (para toda la suite)
+
+
+# JUnit 
+
+maestro test . --format junit --output reportes/report.xml
+
+# HTML con detalle paso a paso 
+
+maestro test . --format html-detailed --output reportes/report-detallado.html
+
+
+### 4. Generación de reportes (para smoke)
+
+# JUnit
+maestro test . --config=smoke-config.yaml --format junit --output reportes/smoke.xml
+
+# HTML con detalle paso a paso 
+maestro test . --config=smoke-config.yaml --format html-detailed --output reportes/report-smoke-detallado.html
+
+
+# TAGS utilizadas
+smoke: para pruebas de humo
+login: para agrupar todos los test relacionados con autenticación
+registro: para agrupar todos los test relacionados con registro
+carrito: para agrupar todos los test relacionados con carrito
+cuenta: para agrupar todos los test relacionados con perfil
+
